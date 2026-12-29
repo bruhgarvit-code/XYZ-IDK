@@ -1,0 +1,6 @@
+{
+  "name": "Meridian",
+  "description": "Global intelligence and monitoring platform pairing an interactive 3D Earth with precision field instruments and cartographic editions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

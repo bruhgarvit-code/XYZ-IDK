@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Strict dark titanium neutral ramp + single accent: Solar Amber */
+  --color-void: #05070a;
+  --color-panel: #0b0f14;
+  --color-elevated: #121820;
+  --color-slate-line: #1d2633;
+  --color-ink: #e6ecf2;
+  --color-steel: #9aa7b6;
+  --color-muted: #7b8a9b;
+  --color-amber: #e5a038;
+  --color-amber-bright: #f2b455;
+  --color-signal: #e5a038;
+  --color-alert: #e5a038;
+  --color-cyan-rim: #c9d6e4;
+
+  /* Modular Type Scale (1.25 Major Third fluid ramp) */
+  --text-micro: clamp(0.625rem, 0.6rem + 0.1vw, 0.6875rem);
+  --text-xs: clamp(0.7rem, 0.68rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.8rem + 0.16vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.91rem + 0.2vw, 1.05rem);
+  --text-lg: clamp(1.18rem, 1.1rem + 0.35vw, 1.38rem);
+  --text-xl: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
+  --text-2xl: clamp(2rem, 1.65rem + 1.5vw, 3rem);
+  --text-display: clamp(2.5rem, 2rem + 2.6vw, 4.25rem);
+}
+
+@layer base {
+  html {
+    background-color: #05070a;
+    color: #e6ecf2;
+    font-family: var(--font-serif);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #05070a;
+    color: #e6ecf2;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #e5a038;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision hairline scrollbars in dark titanium */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #05070a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2936;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 160, 56, 0.56);
+}
+
+::selection {
+  background: rgba(229, 160, 56, 0.28);
+  color: #e6ecf2;
+}
+
+/* Dark titanium drafting plate for instrument catalog elevations */
+.studio-plate {
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 42%, rgba(230, 236, 242, 0.06) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 36% at 50% 88%, rgba(229, 160, 56, 0.09) 0%, transparent 70%),
+    linear-gradient(180deg, #10161e 0%, #0a0e13 74%, #070a0e 100%);
+}
+
+/* Unified 12-column editorial & technical drafting container */
+.meridian-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@keyframes gentleSlideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFadeUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes toggleSquashOn {
+  0% {
+    transform: translateX(0) scaleX(1) scaleY(1);
+  }
+  38% {
+    transform: translateX(8px) scaleX(1.32) scaleY(0.76);
+  }
+  72% {
+    transform: translateX(18px) scaleX(0.92) scaleY(1.08);
+  }
+  100% {
+    transform: translateX(16px) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes toggleSquashOff {
+  0% {
+    transform: translateX(16px) scaleX(1) scaleY(1);
+  }
+  38% {
+    transform: translateX(8px) scaleX(1.32) scaleY(0.76);
+  }
+  72% {
+    transform: translateX(-2px) scaleX(0.92) scaleY(1.08);
+  }
+  100% {
+    transform: translateX(0) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes menuUnfold {
+  from {
+    opacity: 0;
+    transform: scale(0.72) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: gentleSlideInRight 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 24, 32, 0.92) 20%,
+    rgba(42, 52, 66, 0.72) 50%,
+    rgba(18, 24, 32, 0.92) 80%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.35s linear infinite;
+}
+
+.thumb-squash-on {
+  animation: toggleSquashOn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.thumb-squash-off {
+  animation: toggleSquashOff 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-menu-unfold {
+  transform-origin: top right;
+  animation: menuUnfold 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Native View Transitions API — whisper-quiet 220ms titanium crossfade */
+@keyframes meridianViewFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes meridianViewFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: meridianViewFadeOut 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: meridianViewFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-drawer-in,
+  .animate-fade-up,
+  .skeleton-shimmer,
+  .thumb-squash-on,
+  .thumb-squash-off,
+  .animate-menu-unfold {
+    animation: none;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
